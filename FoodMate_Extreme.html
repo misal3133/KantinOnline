@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Food Mate - Pesan Makanan Online</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF8F5;
+        }
+        @keyframes pulse-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-open-pop {
+            animation: pulse-bounce 2s infinite ease-in-out;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2D9CF;
+            border-radius: 10px;
+        }
+    </style>
+
+<style>
+/* ===== FOOD MATE — PREMIUM VISUAL UPGRADE ===== */
+:root{--fm-orange:#ff6b2c;--fm-amber:#ffb020;--fm-ink:#171412;--fm-cream:#fffaf5;--fm-muted:#786f68;}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif!important;background:radial-gradient(circle at 10% 0%,rgba(255,159,67,.14),transparent 28%),radial-gradient(circle at 90% 20%,rgba(255,107,44,.10),transparent 30%),#faf8f5!important;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(rgba(40,30,20,.08) .7px,transparent .7px);background-size:18px 18px;z-index:-1}
+.fm-glow{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(65px);opacity:.25;pointer-events:none}
+header{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.65)!important;box-shadow:0 8px 30px rgba(50,35,20,.05)}
+header .w-10{width:44px!important;height:44px!important;border-radius:15px!important;box-shadow:0 10px 24px rgba(255,107,44,.28)!important;position:relative;overflow:hidden}
+header .w-10:after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%,55%{transform:translateX(-80%) rotate(20deg)}75%,100%{transform:translateX(100%) rotate(20deg)}}
+main{padding-top:34px!important}
+main>.lg\:col-span-2>div:first-child{box-shadow:0 25px 70px rgba(255,107,44,.18)!important;border:1px solid rgba(255,255,255,.35);min-height:190px;display:flex;align-items:center}
+main>.lg\:col-span-2>div:first-child:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 42%);pointer-events:none}
+main>.lg\:col-span-2>div:first-child h2{font-size:clamp(1.7rem,4vw,2.5rem)!important;letter-spacing:-.045em}
+main>.lg\:col-span-2>div:first-child p{font-size:.78rem!important;line-height:1.7}
+.cat-btn{white-space:nowrap!important;box-shadow:0 5px 16px rgba(30,20,10,.05)!important}
+.cat-btn:hover{transform:translateY(-1px)}
+#menu-list{gap:18px!important}
+.fm-card{position:relative;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.92);border-radius:26px;padding:10px;box-shadow:0 12px 35px rgba(38,26,15,.06);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;backdrop-filter:blur(12px)}
+.fm-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(38,26,15,.12);border-color:rgba(255,154,70,.35)}
+.fm-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 35%)}
+.fm-img{height:185px!important;border-radius:20px!important;position:relative;background:#eee;overflow:hidden}
+.fm-img img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s!important}
+.fm-card:hover .fm-img img{transform:scale(1.09)!important;filter:saturate(1.12)}
+.fm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.52),transparent 58%);pointer-events:none}
+.fm-badge{box-shadow:0 6px 18px rgba(0,0,0,.10);backdrop-filter:blur(12px)}
+.fm-price{font-size:1rem!important;letter-spacing:-.02em}
+.fm-add{position:relative;overflow:hidden!important;border-radius:16px!important;box-shadow:0 9px 20px rgba(20,15,10,.10);font-weight:800!important}
+.fm-add:after{content:"";position:absolute;top:-30%;left:-80%;width:45%;height:160%;background:rgba(255,255,255,.22);transform:skewX(-20deg);transition:left .5s}
+.fm-add:hover:after{left:125%}
+#cart-section{border-radius:28px!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 20px 55px rgba(35,24,14,.09)!important;backdrop-filter:blur(18px)}
+#cart-section:before{content:"";display:block;position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--fm-orange),var(--fm-amber),#ef4444)}
+#openBadge{box-shadow:0 18px 45px rgba(16,185,129,.25)!important}
+/* Modal polish */
+[id$="Modal"]>div{border-radius:28px!important;box-shadow:0 30px 100px rgba(20,14,10,.24)!important;border:1px solid rgba(255,255,255,.9)!important}
+[id$="Modal"] label{transition:transform .2s,background .2s,border-color .2s!important}
+[id$="Modal"] label:hover{transform:translateX(2px);border-color:rgba(255,107,44,.25);background:rgba(255,247,240,.9)!important}
+/* Mobile */
+@media(max-width:640px){
+ main{padding-top:20px!important}
+ main>.lg\:col-span-2>div:first-child{min-height:175px;padding:22px!important;border-radius:25px!important}
+ .fm-img{height:170px!important}
+ #cart-section{position:relative!important;top:auto!important}
+ #openBadge{right:14px;bottom:14px;padding:11px 14px}
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.fm-card{animation:cardIn .5s both}
+</style>
+</head>
+
+<body class="text-stone-800 relative antialiased selection:bg-orange-100 selection:text-orange-600">
+
+<!-- FOOD MATE EXTREME START -->
+<style>
+/* ================= FOOD MATE // EXTREME EDITION ================= */
+:root{
+  --fm-bg:#f7f4ef; --fm-card:rgba(255,255,255,.82); --fm-ink:#15110e;
+  --fm-orange:#ff6a00; --fm-gold:#ffb000; --fm-red:#ff3d3d;
+}
+*{box-sizing:border-box}
+body{
+  background:
+    radial-gradient(900px 500px at -10% -5%,rgba(255,106,0,.20),transparent 55%),
+    radial-gradient(700px 500px at 110% 15%,rgba(255,176,0,.16),transparent 55%),
+    linear-gradient(180deg,#fbfaf8 0%,var(--fm-bg) 100%)!important;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+.fm-hero{
+  position:relative;overflow:hidden;margin:18px auto 0;max-width:1180px;
+  border-radius:32px;padding:28px 26px 24px;color:white;
+  background:linear-gradient(125deg,#17110d 0%,#2a170d 45%,#ff6a00 150%);
+  box-shadow:0 25px 70px rgba(48,25,8,.20);
+}
+.fm-hero:before,.fm-hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.fm-hero:before{width:260px;height:260px;right:-70px;top:-110px;background:rgba(255,176,0,.30)}
+.fm-hero:after{width:180px;height:180px;right:110px;bottom:-120px;background:rgba(255,255,255,.09)}
+.fm-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.fm-eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ffd8ad}
+.fm-hero h2{font-size:clamp(27px,5vw,46px);line-height:1.02;margin:8px 0;font-weight:900;letter-spacing:-.045em}
+.fm-hero p{color:#f4ded0;font-size:12px;max-width:560px;line-height:1.7}
+.fm-hero-orb{
+  width:125px;height:125px;border-radius:38px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);
+  transform:rotate(8deg);box-shadow:0 18px 45px rgba(0,0,0,.22);
+}
+.fm-hero-orb i{font-size:55px;transform:rotate(-8deg);filter:drop-shadow(0 10px 15px rgba(0,0,0,.2))}
+.fm-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fm-stat{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);font-size:10px;font-weight:800;backdrop-filter:blur(8px)}
+.fm-stat i{color:#ffc45e;margin-right:5px}
+.fm-search-wrap{position:relative;margin-top:16px}
+.fm-search-wrap input{background:rgba(255,255,255,.94)!important;border:0!important;box-shadow:0 15px 40px rgba(0,0,0,.12)!important;height:52px!important;border-radius:18px!important;padding-left:48px!important}
+.fm-search-wrap i{z-index:2}
+.fm-section-glass{
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 55px rgba(40,25,10,.06);backdrop-filter:blur(16px);
+  border-radius:28px;padding:18px;
+}
+#menu-list > *{transition:transform .28s ease,box-shadow .28s ease;animation:fmRise .55s both}
+#menu-list > *:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 22px 45px rgba(50,25,5,.13)}
+@keyframes fmRise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.fm-bottom{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;
+  width:min(94vw,430px);padding:8px;display:grid;grid-template-columns:repeat(3,1fr);
+  background:rgba(25,20,17,.90);border:1px solid rgba(255,255,255,.12);
+  border-radius:23px;box-shadow:0 20px 60px rgba(0,0,0,.28);backdrop-filter:blur(18px);
+}
+.fm-bottom button{border:0;background:transparent;color:#a9a19b;padding:9px 5px;border-radius:17px;font-size:9px;font-weight:800;cursor:pointer}
+.fm-bottom button i{display:block;font-size:17px;margin-bottom:4px}
+.fm-bottom button.active,.fm-bottom button:hover{color:#fff;background:linear-gradient(135deg,#ff6a00,#ff9f1c);box-shadow:0 7px 20px rgba(255,106,0,.28)}
+.fm-fab{
+  position:fixed;right:18px;bottom:92px;z-index:79;width:54px;height:54px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.5);background:linear-gradient(145deg,#fff,#f4eee7);
+  color:#17110e;box-shadow:0 14px 35px rgba(50,25,5,.16);font-size:18px;cursor:pointer;
+}
+.fm-fab:active{transform:scale(.92)}
+.fm-topbar{position:relative}
+.fm-live-dot{width:7px;height:7px;border-radius:50%;background:#31d17b;box-shadow:0 0 0 5px rgba(49,209,123,.12);display:inline-block}
+.fm-toast{
+  position:fixed;top:82px;left:50%;transform:translate(-50%,-18px);z-index:100;
+  opacity:0;pointer-events:none;background:#17110e;color:white;padding:12px 16px;border-radius:15px;
+  font-size:11px;font-weight:800;box-shadow:0 15px 40px rgba(0,0,0,.25);transition:.28s ease;
+}
+.fm-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){
+  .fm-hero{margin:12px 12px 0;padding:22px 19px;border-radius:27px}
+  .fm-hero-grid{grid-template-columns:1fr}
+  .fm-hero-orb{display:none}
+  main{padding-bottom:100px!important}
+  #cart-section{position:relative!important;top:auto!important}
+  .fm-fab{right:14px}
+}
+@media(min-width:641px){.fm-bottom{display:none}.fm-fab{display:none}}
+</style>
+
+<div class="fm-hero">
+  <div class="fm-hero-grid">
+    <div>
+      <div class="fm-eyebrow"><span class="fm-live-dot"></span> FOOD MATE • SMART CANTEEN</div>
+      <h2>Makan enak.<br><span style="color:#ffb84d">Nggak pake ribet.</span></h2>
+      <p>Pesan dari kelas, pilih topping sesukamu, lalu kirim pesanan langsung ke WhatsApp. Cepat, simpel, dan dibuat khusus buat kamu.</p>
+      <div class="fm-stats">
+        <span class="fm-stat"><i class="fa-solid fa-bolt"></i> Fast Order</span>
+        <span class="fm-stat"><i class="fa-solid fa-fire"></i> Menu Favorit</span>
+        <span class="fm-stat"><i class="fa-solid fa-shield-heart"></i> Aman & Praktis</span>
+      </div>
+    </div>
+    <div class="fm-hero-orb"><i class="fa-solid fa-bowl-food"></i></div>
+  </div>
+</div>
+
+<div class="fm-toast" id="fmToast">Siap! 🔥</div>
+<!-- FOOD MATE EXTREME END -->
+
+
+<!-- BADGE OPEN NOW -->
+<div id="openBadge" class="hidden fixed bottom-6 right-6 z-40 bg-emerald-500/90 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-lg shadow-emerald-500/20 flex items-center space-x-3 border border-white/40 animate-open-pop">
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+    </span>
+    <span class="font-extrabold tracking-wider text-xs uppercase">Buka Sekarang</span>
+</div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-stone-200/60 transition-all">
+    <div class="container mx-auto px-4 py-3.5 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white shadow-md shadow-orange-500/20">
+                <i class="fa-solid fa-utensils text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-stone-900 to-stone-600 bg-clip-text text-transparent">Food Mate</h1>
+                <p class="text-[10px] text-stone-400 font-medium"><span class="text-orange-500">Kantin</span> Online Kekinian</p>
+            </div>
+        </div>
+        <button onclick="toggleCart()" class="relative bg-stone-900 text-white px-4 py-2.5 rounded-2xl font-semibold text-xs flex items-center hover:bg-stone-800 transition duration-300 shadow-md shadow-stone-900/10 active:scale-95">
+            <i class="fa-solid fa-bag-shopping mr-2 text-sm text-orange-400"></i> Keranjang
+            <span id="cart-count" class="ml-2 bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+    </div>
+</header>
+
+<main class="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- MENUS SECTION -->
+    <div class="lg:col-span-2 space-y-6">
+        
+        <!-- BANNER PROMO -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 p-6 text-white shadow-xl shadow-orange-500/10">
+            <div class="relative z-10 max-w-sm">
+                <span class="bg-white/20 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Promo Spesial</span>
+                <h2 class="text-2xl font-extrabold mt-2 leading-tight">Nikmati Sajian Segar Setiap Hari!</h2>
+                <p class="text-xs text-orange-100 mt-1">Pesan makanan dan minuman favoritmu langsung dari kelas.</p>
+            </div>
+            <i class="fa-solid fa-bowl-food absolute -right-4 -bottom-6 text-9xl text-white/15 rotate-12"></i>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-orange-600"><i class="fa-solid fa-sparkles"></i> Fresh Menu</span>
+                    <span id="store-status-tag" class="text-[10px] px-2.5 py-1 rounded-full font-bold"></span>
+                </div>
+                <h2 class="text-xl font-extrabold text-stone-900 tracking-tight">Daftar Menu</h2>
+                <p id="menu-count-label" class="text-xs text-stone-400 mt-0.5">Pilih makanan dan minuman kesukaanmu</p>
+            </div>
+            <div class="relative w-full sm:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                <input id="menuSearch" oninput="searchMenu(this.value)" type="search" placeholder="Cari menu favorit..." class="w-full bg-white/75 border border-stone-200/70 rounded-2xl pl-10 pr-4 py-3 text-xs font-semibold text-stone-700 outline-none focus:ring-4 focus:ring-orange-500/10 focus:border-orange-300 transition" />
+            </div>
+        </div>
+
+        <!-- FILTER CATEGORY PILLS -->
+        <div class="flex space-x-2 overflow-x-auto pb-2 border-b border-stone-200/40">
+            <button onclick="filterCategory('Semua')" id="cat-Semua" class="cat-btn bg-stone-900 text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition duration-200 shadow-md">Semua</button>
+            <button onclick="filterCategory('Makanan')" id="cat-Makanan" class="cat-btn bg-white text-stone-600 hover:bg-stone-100 border border-stone-200/80 px-5 py-2.5 rounded-2xl text-xs font-bold transition duration-200">Makanan</button>
+            <button onclick="filterCategory('Minuman')" id="cat-Minuman" class="cat-btn bg-white text-stone-600 hover:bg-stone-100 border border-stone-200/80 px-5 py-2.5 rounded-2xl text-xs font-bold transition duration-200">Minuman</button>
+        </div>
+
+        <!-- LIST MENU GRID -->
+        <div id="menu-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-section" class="bg-white p-6 rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border border-stone-100 h-fit sticky top-24">
+        <div class="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
+            <h2 class="text-lg font-bold text-stone-900">Pesanan Anda</h2>
+            <i class="fa-solid fa-receipt text-stone-400"></i>
+        </div>
+        
+        <div id="cart-items" class="space-y-3 mb-5 max-h-64 overflow-y-auto pr-1">
+            <p class="text-stone-400 text-xs italic text-center py-6">Keranjang Anda masih kosong.</p>
+        </div>
+
+        <div class="border-t border-stone-100 pt-4 space-y-3">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-stone-500 font-medium">Subtotal</span>
+                <span id="cart-total" class="font-bold text-stone-900 text-base">Rp 0</span>
+            </div>
+
+            <button id="checkoutButton" onclick="openCheckout()" class="w-full bg-stone-300 text-stone-400 py-3.5 rounded-2xl font-bold transition duration-300 cursor-not-allowed">
+                <i class="fa-solid fa-credit-card mr-2"></i>
+                <span id="checkoutButtonText">Checkout Ditutup</span>
+            </button>
+            <p id="checkoutStatus" class="text-center text-[11px] text-stone-400"></p>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL SEBLAK -->
+<div id="seblakModal" class="hidden fixed inset-0 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden border border-stone-100">
+        <div class="p-5 border-b border-stone-100 flex justify-between items-center bg-stone-50/50">
+            <div>
+                <h3 class="text-base font-bold text-stone-900">Pilih Topping Seblak</h3>
+                <p class="text-xs text-stone-400">Harga dasar: Rp 1.000</p>
+            </div>
+            <button onclick="closeSeblakModal()" class="w-8 h-8 rounded-full bg-stone-200/60 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+        
+        <div id="seblak-topping-list" class="p-5 overflow-y-auto flex-grow space-y-2"></div>
+
+        <div class="p-5 border-t border-stone-100 bg-stone-50/50">
+            <div class="flex justify-between items-center font-bold text-sm mb-4">
+                <span class="text-stone-600">Total Seblak:</span>
+                <span id="seblak-modal-total" class="text-orange-600 text-lg">Rp 1.000</span>
+            </div>
+            <button id="submitSeblakBtn" onclick="submitSeblakToCart(this)" class="w-full bg-stone-900 hover:bg-stone-800 text-white py-3.5 rounded-2xl font-bold transition duration-200 text-xs">
+                <i class="fa-solid fa-cart-plus mr-2"></i> Masukkan ke Keranjang
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL COFFEE -->
+<div id="coffeeModal" class="hidden fixed inset-0 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden border border-stone-100">
+        <div class="p-5 border-b border-stone-100 flex justify-between items-center bg-stone-50/50">
+            <div>
+                <h3 class="text-base font-bold text-stone-900">Pilih Varian Kopi</h3>
+                <p class="text-xs text-stone-400">Racikan kopi istimewa untukmu</p>
+            </div>
+            <button onclick="closeCoffeeModal()" class="w-8 h-8 rounded-full bg-stone-200/60 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+        
+        <div id="coffee-list" class="p-5 overflow-y-auto flex-grow space-y-2"></div>
+
+        <div class="px-5 py-3 bg-stone-50/80 border-t border-stone-100">
+            <label class="block text-xs font-semibold text-stone-700 mb-2">Opsi Penyajian:</label>
+            <div class="flex space-x-4">
+                <label class="flex items-center text-xs cursor-pointer font-medium text-stone-700">
+                    <input type="radio" name="coffeeType" value="Es (Dingin)" checked class="accent-orange-500 mr-2">
+                    Es (Dingin)
+                </label>
+                <label class="flex items-center text-xs cursor-pointer font-medium text-stone-700">
+                    <input type="radio" name="coffeeType" value="Panas" class="accent-orange-500 mr-2">
+                    Panas
+                </label>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-stone-100 bg-stone-50/50">
+            <div class="flex justify-between items-center font-bold text-sm mb-4">
+                <span class="text-stone-600">Total Kopi:</span>
+                <span id="coffee-modal-total" class="text-orange-600 text-lg">Rp 0</span>
+            </div>
+            <button id="submitCoffeeBtn" onclick="submitCoffeeToCart(this)" class="w-full bg-stone-900 hover:bg-stone-800 text-white py-3.5 rounded-2xl font-bold transition duration-200 text-xs">
+                <i class="fa-solid fa-cart-plus mr-2"></i> Masukkan ke Keranjang
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL JUS BUAH -->
+<div id="juiceModal" class="hidden fixed inset-0 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden border border-stone-100">
+        <div class="p-5 border-b border-stone-100 flex justify-between items-center bg-stone-50/50">
+            <div>
+                <h3 class="text-base font-bold text-stone-900">Pilih Varian Jus Buah</h3>
+                <p class="text-xs text-emerald-600 font-semibold">Bisa mix hingga 2 buah segar!</p>
+            </div>
+            <button onclick="closeJuiceModal()" class="w-8 h-8 rounded-full bg-stone-200/60 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+        
+        <div id="juice-flavor-list" class="p-5 overflow-y-auto flex-grow space-y-2"></div>
+
+        <div class="px-5 py-3 bg-stone-50/80 border-t border-stone-100">
+            <label class="block text-xs font-semibold text-stone-700 mb-2">Tingkat Manis / Gula:</label>
+            <div class="flex space-x-3 text-xs">
+                <label class="flex items-center cursor-pointer font-medium text-stone-700">
+                    <input type="radio" name="juiceSugar" value="Normal" checked class="accent-orange-500 mr-1.5">
+                    Normal
+                </label>
+                <label class="flex items-center cursor-pointer font-medium text-stone-700">
+                    <input type="radio" name="juiceSugar" value="Sedikit Gula" class="accent-orange-500 mr-1.5">
+                    Sedikit Gula
+                </label>
+                <label class="flex items-center cursor-pointer font-medium text-stone-700">
+                    <input type="radio" name="juiceSugar" value="Tanpa Gula" class="accent-orange-500 mr-1.5">
+                    Tanpa Gula
+                </label>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-stone-100 bg-stone-50/50">
+            <div class="flex justify-between items-center font-bold text-sm mb-4">
+                <span class="text-stone-600">Harga Jus:</span>
+                <span class="text-orange-600 text-lg">Rp 12.000 / Gelas</span>
+            </div>
+            <button id="submitJuiceBtn" onclick="submitJuiceToCart(this)" class="w-full bg-stone-900 hover:bg-stone-800 text-white py-3.5 rounded-2xl font-bold transition duration-200 text-xs">
+                <i class="fa-solid fa-cart-plus mr-2"></i> Masukkan ke Keranjang
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div id="checkoutModal" class="hidden fixed inset-0 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-stone-100">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-5 border-b border-stone-100 pb-3">
+                <h2 class="text-lg font-bold text-stone-900">Checkout Pesanan</h2>
+                <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <label class="block font-semibold mb-1 text-xs text-stone-700">Nama Lengkap</label>
+            <input id="customerName" type="text" placeholder="Masukkan nama" class="w-full border border-stone-200 rounded-xl px-3.5 py-2.5 mb-3 text-xs focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition">
+
+            <label class="block font-semibold mb-1 text-xs text-stone-700">Kelas / Lokasi</label>
+            <input id="customerClass" type="text" placeholder="Contoh: XI PPLG 2 Di Taman" class="w-full border border-stone-200 rounded-xl px-3.5 py-2.5 mb-3 text-xs focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition">
+
+            <label class="block font-semibold mb-1 text-xs text-stone-700">Catatan Pesanan</label>
+            <textarea id="orderNote" placeholder="Contoh: Tidak pedas, es dikit" class="w-full border border-stone-200 rounded-xl px-3.5 py-2.5 mb-4 text-xs focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition"></textarea>
+
+            <label class="block font-semibold mb-2 text-xs text-stone-700">Metode Pembayaran</label>
+            <div class="space-y-2 mb-4">
+                <label class="flex items-center border border-stone-200/80 rounded-xl p-3 cursor-pointer hover:bg-stone-50 transition">
+                    <input type="radio" name="payment" value="E-Wallet" onchange="showPaymentInfo()" class="accent-orange-500">
+                    <span class="ml-3 text-xs font-semibold text-stone-800"><i class="fa-solid fa-wallet mr-2 text-purple-600"></i> E-Wallet</span>
+                </label>
+
+                <label class="flex items-center border border-stone-200/80 rounded-xl p-3 cursor-pointer hover:bg-stone-50 transition">
+                    <input type="radio" name="payment" value="COD" onchange="showPaymentInfo()" class="accent-orange-500">
+                    <span class="ml-3 text-xs font-semibold text-stone-800"><i class="fa-solid fa-money-bill-wave mr-2 text-emerald-600"></i> COD (Bayar di Tempat)</span>
+                </label>
+            </div>
+
+            <div id="paymentInfo" class="hidden bg-orange-50/60 border border-orange-200/60 rounded-xl p-3.5 text-xs mb-4"></div>
+
+            <div class="border-t border-stone-100 pt-4">
+                <div class="flex justify-between font-bold text-base text-stone-900">
+                    <span>Total Bayar</span>
+                    <span id="checkoutTotal" class="text-orange-600">Rp 0</span>
+                </div>
+            </div>
+
+            <button onclick="confirmOrder()" class="w-full bg-emerald-600 text-white py-3.5 rounded-2xl font-bold mt-5 hover:bg-emerald-700 transition duration-300 shadow-lg shadow-emerald-600/20 flex items-center justify-center text-xs">
+                <i class="fa-brands fa-whatsapp text-base mr-2"></i> Konfirmasi Pesanan via WA
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+const toppingsList = [
+    { name: "CIRENG", price: 1000 }, { name: "JAMUR", price: 1000 }, { name: "CILOK", price: 1000 },
+    { name: "FISH BAMBU", price: 1000 }, { name: "BASO IKAN", price: 1000 }, { name: "BASO AYAM", price: 1000 },
+    { name: "SCALOP", price: 1000 }, { name: "OTAK-OTAK", price: 1000 }, { name: "KEMBANG CUMI", price: 1000 },
+    { name: "TOFU", price: 1000 }, { name: "CHIKUWA", price: 1000 }, { name: "CIBAWANG", price: 1000 },
+    { name: "TEMPURA", price: 1000 }, { name: "SOSIS PENDEK", price: 2000 }, { name: "JAMUR ENOKI", price: 2000 },
+    { name: "CRAB STICK", price: 2000 }, { name: "TAHU BAKSO", price: 2000 }, { name: "CEKER", price: 2000 },
+    { name: "WONTON", price: 2500 }, { name: "UDANG GULUNG", price: 2500 }, { name: "EKOR UDANG", price: 2500 },
+    { name: "DUMPLING AYAM", price: 2500 }, { name: "ODENG", price: 2500 }, { name: "DUMPLING KEJU", price: 2500 },
+    { name: "SAYAP AYAM", price: 3000 }, { name: "BALUNGAN", price: 4000 }, { name: "SOSIS DILAMO", price: 5000 },
+    { name: "SOSIS JUMBO", price: 5000 }, { name: "BAKSO JUMBO", price: 5000 }
+];
+
+const coffeeList = [
+    { name: "Americano", price: 10000 }, { name: "Butterscotch Sea Salt Latte", price: 15000 },
+    { name: "Caramel Macchiato", price: 15000 }, { name: "Cappucino", price: 12000 },
+    { name: "Mocha Latte", price: 13000 }, { name: "Caramel Latte", price: 13000 },
+    { name: "Avocado Coffee", price: 14000 }, { name: "Butterscotch Aren Latte", price: 14000 },
+    { name: "Creamy Aren Latte", price: 12000 }, { name: "Es Kopi Susu Gula Aren", price: 12000 },
+    { name: "Affogato", price: 15000 }, { name: "Cold Brew", price: 12000 },
+    { name: "Vietnam Drip", price: 10000 }, { name: "Flat White", price: 12000 },
+    { name: "Long Black", price: 10000 }
+];
+
+const juiceFlavors = [
+    "Jeruk Peras", "Buah Vita", "Pakcoy", "Sunkist", "Beetroot", 
+    "Pisang", "Alpukat", "Wortel", "Strawberry", "Timun", 
+    "Sirsak", "Nenas", "Apel Merah", "Semangka", "Apel Hijau", 
+    "Buah Naga", "Melon", "Mangga", "Lemon", "Pepaya", 
+    "Tomat", "Pear"
+];
+
+const menus = [
+    { id: 1, name: "Nasi Goreng", price: 15000, category: "Makanan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV4MoyndXxZLw1xMLrjBFj3vM1rn3G18g47wyVhMGgCLMDd5Q_LBpMvwN-&s=10" },
+    { id: 2, name: "Mie Ayam Bakso", price: 13000, category: "Makanan", image: "https://i.pinimg.com/736x/02/73/7c/02737ced46ba22ab6e21f86aefdbcc28.jpg" },
+    { id: 3, name: "Ayam Geprek + Nasi", price: 18000, category: "Makanan", image: "https://cdn.phototourl.com/free/2026-08-29-00c5354b-9320-4260-8df3-3eedec14fc3c.webp" },
+    { id: 4, name: "Es Teh Manis", price: 4000, category: "Minuman", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrbIjr7x-6HPidXdqSkhor2CXzT7rENC9y_RUZbD7OHA&s=10" },
+    { id: 5, name: "Es Jeruk Peras", price: 6000, category: "Minuman", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu5LH4DvyYq5FdOa7CZrXk9aoDaWKyOYBS5sJyKZZKPg&s=10" },
+    { id: 6, name: "Jus Berbagai Varian", price: 12000, category: "Minuman", isJuice: true, image: "https://cdn.phototourl.com/free/2026-08-27-aabfcc31-8843-406a-a9dd-96d04dd644a6.jpg" },
+    { id: 7, name: "Seblak Prasmanan", price: 1000, category: "Makanan", isSeblak: true, image: "https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/faba6567-e347-4a9b-bbaf-d0e4d88d2419_Go-Biz_20240522_131721.jpeg" },
+    { id: 8, name: "Cireng", price: 5000, category: "Makanan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtz1_YeAmVb4cMqly9CFhwFFxWwh5JeFZvc_BaDNgmhg&s=10" },
+    { id: 9, name: "Risol Mayo", price: 5000, category: "Makanan", image: "https://awsimages.detik.net.id/community/media/visual/2023/04/12/risol-mayo_43.jpeg?w=600&q=90" },
+    { id: 10, name: "Pisang Coklat", price: 5000, category: "Makanan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVtSPX4lRn4ZhSnP_vKGn8H-X9fTV4saQVKBNxGKE9gQ&s=10" },
+    { id: 11, name: "Mendoan", price: 5000, category: "Makanan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjom06JxTl19-EkP-1GN17RASiCWOHxhZLvAMaPWkYrg&s=10" },
+    { id: 12, name: "Es Marimas", price: 2000, category: "Minuman", image: "https://cdn.phototourl.com/free/2026-08-27-d357d6bf-4583-4198-aa9f-cd04aa74feec.jpg"},
+    { id: 13, name: "Kopi / Coffee", price: 10000, category: "Minuman", isCoffee: true, image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" }
+];
+
+let cart = [];
+let selectedCategory = "Semua";
+let previousOpenStatus = null;
+
+// Logika mengecek jam Buka: 06.30 - 15.15 WIB
+function isCheckoutOpen() {
+    const now = new Date();
+    const currentMinutes = (now.getHours() * 60) + now.getMinutes();
+    const openingTime = (6 * 60) + 30;   // 06.30 (390 menit)
+    const closingTime = (15 * 60) + 15;  // 15.15 (915 menit)
+    return currentMinutes >= openingTime && currentMinutes <= closingTime;
+}
+
+function filterCategory(category) {
+    selectedCategory = category;
+    
+    ["Semua", "Makanan", "Minuman"].forEach(cat => {
+        const btn = document.getElementById(`cat-${cat}`);
+        if (cat === category) {
+            btn.className = "cat-btn bg-stone-900 text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition duration-200 shadow-md";
+        } else {
+            btn.className = "cat-btn bg-white text-stone-600 hover:bg-stone-100 border border-stone-200/80 px-5 py-2.5 rounded-2xl text-xs font-bold transition duration-200";
+        }
+    });
+
+    renderMenu();
+}
+
+function renderMenu() {
+    const menuContainer = document.getElementById("menu-list");
+    menuContainer.innerHTML = "";
+    const open = isCheckoutOpen();
+    const query = (window.menuSearchQuery || "").trim().toLowerCase();
+
+    let filtered = selectedCategory === "Semua" ? menus : menus.filter(m => m.category === selectedCategory);
+    if (query) filtered = filtered.filter(m => m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query));
+
+    const countLabel = document.getElementById("menu-count-label");
+    if (countLabel) countLabel.innerHTML = filtered.length ? `<b class="text-stone-600">${filtered.length}</b> pilihan siap dipesan` : `Menu <b class="text-stone-600">"${query}"</b> tidak ditemukan`;
+
+    if (!filtered.length) {
+        menuContainer.innerHTML = `<div class="md:col-span-2 rounded-3xl bg-white/80 border border-dashed border-stone-200 p-12 text-center shadow-sm"><div class="w-16 h-16 mx-auto rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-utensils"></i></div><h3 class="font-extrabold text-stone-800">Menu belum ditemukan</h3><p class="text-xs text-stone-400 mt-1">Coba kata kunci lain atau pilih kategori berbeda.</p></div>`;
+        return;
+    }
+
+    filtered.forEach((item, idx) => {
+        const btnClass = open ? "bg-stone-900 hover:bg-orange-600 text-white cursor-pointer active:scale-95" : "bg-stone-200 text-stone-400 cursor-not-allowed font-semibold opacity-70";
+        const btnText = open ? '<i class="fa-solid fa-plus mr-1"></i> Tambah ke keranjang' : '<i class="fa-solid fa-lock mr-1"></i> Tutup sementara';
+        let clickHandler = `addToCart(${item.id}, this)`;
+        if (item.isSeblak) clickHandler = `openSeblakModal()`;
+        if (item.isCoffee) clickHandler = `openCoffeeModal()`;
+        if (item.isJuice) clickHandler = `openJuiceModal()`;
+
+        menuContainer.innerHTML += `
+        <div class="fm-card flex flex-col justify-between" style="animation-delay:${Math.min(idx*45,450)}ms">
+            <div>
+                <div class="fm-img w-full overflow-hidden mb-3">
+                    <img src="${item.image}" alt="${item.name}" class="h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
+                    <div class="fm-overlay"></div>
+                    <span class="fm-badge absolute top-3 left-3 bg-white/90 text-stone-800 text-[9px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">${item.category}</span>
+                    <span class="absolute bottom-3 left-3 text-white text-[10px] font-bold bg-black/25 backdrop-blur-md px-2.5 py-1 rounded-full"><i class="fa-solid fa-star text-amber-300 mr-1"></i>Favorit</span>
+                </div>
+                <div class="px-1">
+                    <div class="flex items-start justify-between gap-3">
+                        <h3 class="font-extrabold text-stone-900 text-sm tracking-tight leading-snug">${item.name}</h3>
+                        <span class="shrink-0 w-7 h-7 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center"><i class="fa-solid ${item.category === 'Makanan' ? 'fa-bowl-food' : 'fa-mug-hot'} text-[11px]"></i></span>
+                    </div>
+                    <p class="fm-price text-orange-600 font-extrabold mt-1">${formatRupiah(item.price)} ${(item.isSeblak || item.isCoffee) ? '<span class="text-[10px] text-stone-400 font-semibold">mulai</span>' : ''}</p>
+                </div>
+            </div>
+            <button ${!open ? 'disabled' : ''} id="add-btn-${item.id}" onclick="${clickHandler}" class="fm-add mt-4 w-full py-3 rounded-2xl text-[11px] transition duration-200 ${btnClass}">${btnText}</button>
+        </div>`;
+    });
+}
+
+function searchMenu(value) {
+    window.menuSearchQuery = value;
+    renderMenu();
+}
+
+function animateButton(btnElement) {
+    if (!btnElement) return;
+    const originalContent = btnElement.innerHTML;
+    
+    btnElement.classList.remove("bg-stone-900", "hover:bg-stone-800");
+    btnElement.classList.add("bg-emerald-500", "scale-95");
+    btnElement.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Ditambahkan`;
+
+    setTimeout(() => {
+        btnElement.classList.remove("bg-emerald-500", "scale-95");
+        btnElement.classList.add("bg-stone-900", "hover:bg-stone-800");
+        btnElement.innerHTML = originalContent;
+    }, 400);
+}
+
+function formatRupiah(number) {
+    return "Rp " + number.toLocaleString("id-ID");
+}
+
+/* ================= MODAL SEBLAK ================= */
+function openSeblakModal() {
+    if (!isCheckoutOpen()) return;
+    const container = document.getElementById("seblak-topping-list");
+    container.innerHTML = "";
+
+    toppingsList.forEach((top, index) => {
+        container.innerHTML += `
+        <label class="flex items-center justify-between p-2.5 rounded-2xl border border-stone-100 hover:bg-orange-50/50 cursor-pointer transition">
+            <div class="flex items-center">
+                <input type="checkbox" value="${index}" onchange="calculateSeblakTotal()" class="seblak-cb accent-orange-500 w-4 h-4 rounded">
+                <span class="ml-3 text-xs font-semibold text-stone-700">${top.name}</span>
+            </div>
+            <span class="text-xs font-bold text-orange-600">+${formatRupiah(top.price)}</span>
+        </label>
+        `;
+    });
+
+    document.getElementById("seblakModal").classList.remove("hidden");
+    calculateSeblakTotal();
+}
+
+function closeSeblakModal() {
+    document.getElementById("seblakModal").classList.add("hidden");
+}
+
+function calculateSeblakTotal() {
+    let total = 1000;
+    const checkboxes = document.querySelectorAll(".seblak-cb:checked");
+    checkboxes.forEach(cb => {
+        const index = parseInt(cb.value);
+        total += toppingsList[index].price;
+    });
+    document.getElementById("seblak-modal-total").innerText = formatRupiah(total);
+}
+
+function submitSeblakToCart(btnElement) {
+    if (!isCheckoutOpen()) return;
+    animateButton(btnElement);
+
+    setTimeout(() => {
+        let totalPrice = 1000;
+        let selectedToppings = [];
+        const checkboxes = document.querySelectorAll(".seblak-cb:checked");
+
+        checkboxes.forEach(cb => {
+            const top = toppingsList[parseInt(cb.value)];
+            totalPrice += top.price;
+            selectedToppings.push(top.name);
+        });
+
+        const itemSeblak = {
+            cartItemId: Date.now(),
+            name: "Seblak Prasmanan",
+            price: totalPrice,
+            quantity: 1,
+            details: selectedToppings.length > 0 ? `Topping: ${selectedToppings.join(", ")}` : "Tanpa Topping"
+        };
+
+        cart.push(itemSeblak);
+        updateCartUI();
+        closeSeblakModal();
+    }, 300);
+}
+
+/* ================= MODAL COFFEE ================= */
+function openCoffeeModal() {
+    if (!isCheckoutOpen()) return;
+    const container = document.getElementById("coffee-list");
+    container.innerHTML = "";
+
+    coffeeList.forEach((c, index) => {
+        container.innerHTML += `
+        <label class="flex items-center justify-between p-3 rounded-2xl border border-stone-100 hover:bg-orange-50/50 cursor-pointer transition">
+            <div class="flex items-center">
+                <input type="radio" name="coffeeVariant" value="${index}" onchange="calculateCoffeeTotal()" ${index === 0 ? 'checked' : ''} class="accent-orange-500 w-4 h-4">
+                <span class="ml-3 text-xs font-semibold text-stone-700">${c.name}</span>
+            </div>
+            <span class="text-xs font-bold text-orange-600">${formatRupiah(c.price)}</span>
+        </label>
+        `;
+    });
+
+    document.getElementById("coffeeModal").classList.remove("hidden");
+    calculateCoffeeTotal();
+}
+
+function closeCoffeeModal() {
+    document.getElementById("coffeeModal").classList.add("hidden");
+}
+
+function calculateCoffeeTotal() {
+    const selectedRadio = document.querySelector('input[name="coffeeVariant"]:checked');
+    if (!selectedRadio) return;
+    
+    const index = parseInt(selectedRadio.value);
+    const coffee = coffeeList[index];
+    document.getElementById("coffee-modal-total").innerText = formatRupiah(coffee.price);
+}
+
+function submitCoffeeToCart(btnElement) {
+    if (!isCheckoutOpen()) return;
+    const selectedRadio = document.querySelector('input[name="coffeeVariant"]:checked');
+    if (!selectedRadio) return;
+
+    animateButton(btnElement);
+
+    setTimeout(() => {
+        const coffeeIndex = parseInt(selectedRadio.value);
+        const selectedCoffee = coffeeList[coffeeIndex];
+        const type = document.querySelector('input[name="coffeeType"]:checked').value;
+
+        const itemCoffee = {
+            cartItemId: Date.now(),
+            name: `Kopi ${selectedCoffee.name}`,
+            price: selectedCoffee.price,
+            quantity: 1,
+            details: `Sajian: ${type}`
+        };
+
+        cart.push(itemCoffee);
+        updateCartUI();
+        closeCoffeeModal();
+    }, 300);
+}
+
+/* ================= MODAL JUS BUAH ================= */
+function openJuiceModal() {
+    if (!isCheckoutOpen()) return;
+    const container = document.getElementById("juice-flavor-list");
+    container.innerHTML = "";
+
+    juiceFlavors.forEach((flavor) => {
+        container.innerHTML += `
+        <label class="flex items-center justify-between p-2.5 rounded-2xl border border-stone-100 hover:bg-orange-50/50 cursor-pointer transition">
+            <div class="flex items-center">
+                <input type="checkbox" value="${flavor}" onchange="checkJuiceLimit(this)" class="juice-cb accent-orange-500 w-4 h-4 rounded">
+                <span class="ml-3 text-xs font-semibold text-stone-700">${flavor}</span>
+            </div>
+        </label>
+        `;
+    });
+
+    document.getElementById("juiceModal").classList.remove("hidden");
+}
+
+function checkJuiceLimit(element) {
+    const checked = document.querySelectorAll(".juice-cb:checked");
+    if (checked.length > 2) {
+        alert("Maksimal pilih 2 varian buah untuk mix jus!");
+        element.checked = false;
+    }
+}
+
+function closeJuiceModal() {
+    document.getElementById("juiceModal").classList.add("hidden");
+}
+
+function submitJuiceToCart(btnElement) {
+    if (!isCheckoutOpen()) return;
+    const checked = document.querySelectorAll(".juice-cb:checked");
+    if (checked.length === 0) {
+        alert("Silakan pilih minimal 1 varian rasa jus!");
+        return;
+    }
+
+    animateButton(btnElement);
+
+    setTimeout(() => {
+        let selectedFlavors = [];
+        checked.forEach(cb => selectedFlavors.push(cb.value));
+
+        const sugar = document.querySelector('input[name="juiceSugar"]:checked').value;
+        const flavorText = selectedFlavors.length > 1 ? `Mix (${selectedFlavors.join(" + ")})` : selectedFlavors[0];
+
+        const itemJuice = {
+            cartItemId: Date.now(),
+            name: `Jus ${flavorText}`,
+            price: 12000,
+            quantity: 1,
+            details: `Gula: ${sugar}`
+        };
+
+        cart.push(itemJuice);
+        updateCartUI();
+        closeJuiceModal();
+    }, 300);
+}
+
+/* ================= KERANJANG & CHECKOUT ================= */
+function addToCart(id, btnElement) {
+    if (!isCheckoutOpen()) return;
+
+    const product = menus.find(item => item.id === id);
+    if (!product) return;
+
+    animateButton(btnElement);
+
+    const cartItem = cart.find(item => item.id === id && !item.details);
+    if (cartItem) {
+        cartItem.quantity++;
+    } else {
+        cart.push({ ...product, cartItemId: Date.now(), quantity: 1 });
+    }
+    updateCartUI();
+}
+
+function changeQuantityByCartId(cartItemId, change) {
+    const item = cart.find(i => i.cartItemId === cartItemId);
+    if (!item) return;
+
+    item.quantity += change;
+    if (item.quantity <= 0) {
+        cart = cart.filter(i => i.cartItemId !== cartItemId);
+    }
+    updateCartUI();
+}
+
+function getCartTotal() {
+    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+}
+
+function updateCartUI() {
+    const container = document.getElementById("cart-items");
+    const count = document.getElementById("cart-count");
+    const total = document.getElementById("cart-total");
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = `<p class="text-stone-400 text-xs italic text-center py-6">Keranjang Anda masih kosong.</p>`;
+        count.innerText = "0";
+        total.innerText = "Rp 0";
+        return;
+    }
+
+    let totalCount = 0;
+    cart.forEach(item => {
+        totalCount += item.quantity;
+        let detailInfo = "";
+        if (item.details) {
+            detailInfo = `<p class="text-[10px] text-stone-400 font-medium leading-tight">${item.details}</p>`;
+        }
+
+        container.innerHTML += `
+        <div class="flex justify-between items-center bg-stone-50/80 p-2.5 rounded-2xl border border-stone-100">
+            <div class="pr-2">
+                <h4 class="font-bold text-xs text-stone-800">${item.name}</h4>
+                ${detailInfo}
+                <p class="text-[11px] text-orange-600 font-extrabold mt-0.5">${formatRupiah(item.price)} × ${item.quantity}</p>
+            </div>
+            <div class="flex items-center space-x-1.5 bg-white px-1.5 py-1 rounded-xl border border-stone-200/60">
+                <button onclick="changeQuantityByCartId(${item.cartItemId}, -1)" class="w-5 h-5 rounded-lg bg-stone-100 text-stone-600 font-bold text-xs hover:bg-stone-200 flex items-center justify-center">-</button>
+                <span class="text-xs font-bold px-1 text-stone-800">${item.quantity}</span>
+                <button onclick="changeQuantityByCartId(${item.cartItemId}, 1)" class="w-5 h-5 rounded-lg bg-stone-100 text-stone-600 font-bold text-xs hover:bg-stone-200 flex items-center justify-center">+</button>
+            </div>
+        </div>
+        `;
+    });
+
+    count.innerText = totalCount;
+    total.innerText = formatRupiah(getCartTotal());
+}
+
+function updateCheckoutStatus() {
+    const button = document.getElementById("checkoutButton");
+    const buttonText = document.getElementById("checkoutButtonText");
+    const status = document.getElementById("checkoutStatus");
+    const openBadge = document.getElementById("openBadge");
+    const tag = document.getElementById("store-status-tag");
+    const open = isCheckoutOpen();
+
+    if (previousOpenStatus !== open) {
+        previousOpenStatus = open;
+        renderMenu();
+    }
+
+    if (open) {
+        button.disabled = false;
+        button.className = "w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3.5 rounded-2xl font-bold transition duration-300 shadow-lg shadow-orange-500/25 active:scale-98 cursor-pointer";
+        buttonText.innerText = "Checkout";
+        status.innerText = "Buka pukul 06.30 - 15.15 WIB";
+        status.className = "text-center text-[11px] mt-2 text-stone-400 font-medium";
+        
+        openBadge.classList.remove("hidden");
+        tag.className = "text-[11px] px-3 py-1 rounded-full font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/60";
+        tag.innerText = "● BUKA";
+    } else {
+        button.disabled = true;
+        button.className = "w-full bg-stone-300 text-stone-400 py-3.5 rounded-2xl font-bold cursor-not-allowed";
+        buttonText.innerText = "Checkout Ditutup";
+        status.innerText = "Kantin buka kembali pukul 06.30 WIB";
+        status.className = "text-center text-[11px] mt-2 text-rose-500 font-semibold";
+        
+        openBadge.classList.add("hidden");
+        tag.className = "text-[11px] px-3 py-1 rounded-full font-bold bg-rose-50 text-rose-600 border border-rose-200/60";
+        tag.innerText = "● TUTUP";
+    }
+}
+
+function openCheckout() {
+    if (!isCheckoutOpen()) return;
+
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    document.getElementById("checkoutModal").classList.remove("hidden");
+    document.getElementById("checkoutTotal").innerText = formatRupiah(getCartTotal());
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").classList.add("hidden");
+}
+
+function showPaymentInfo() {
+    const selected = document.querySelector('input[name="payment"]:checked');
+    const info = document.getElementById("paymentInfo");
+
+    if (!selected) {
+        info.classList.add("hidden");
+        return;
+    }
+
+    info.classList.remove("hidden");
+
+    if (selected.value === "E-Wallet") {
+        info.innerHTML = `
+            <div class="font-bold text-stone-800 mb-1"><i class="fa-solid fa-wallet text-purple-600 mr-1"></i> E-Wallet</div>
+            <p class="text-stone-600 text-[11px]">DANA / GoPay / OVO: <b>085876648286</b></p>
+            <p class="mt-1 text-[10px] text-amber-700 font-medium">Jangan lupa screenshot bukti transaksi saat dikirim via WhatsApp.</p>
+        `;
+    } else if (selected.value === "COD") {
+        info.innerHTML = `
+            <div class="font-bold text-stone-800 mb-1"><i class="fa-solid fa-money-bill-wave text-emerald-600 mr-1"></i> COD (Bayar di Tempat)</div>
+            <p class="text-stone-600 text-[11px]">Pembayaran secara tunai saat pesanan diterima.</p>
+        `;
+    }
+}
+
+function confirmOrder() {
+    const name = document.getElementById("customerName").value.trim();
+    const customerClass = document.getElementById("customerClass").value.trim();
+    const note = document.getElementById("orderNote").value.trim() || "-";
+    const payment = document.querySelector('input[name="payment"]:checked');
+
+    if (!name || !customerClass) {
+        alert("Mohon isi Nama dan Kelas/Lokasi Anda.");
+        return;
+    }
+
+    if (!payment) {
+        alert("Pilih salah satu metode pembayaran.");
+        return;
+    }
+
+    let message = `*PESANAN BARU - FOOD MATE*\n\n`;
+    message += `*Nama:* ${name}\n`;
+    message += `*Kelas/Lokasi:* ${customerClass}\n`;
+    message += `*Metode Pembayaran:* ${payment.value}\n`;
+    message += `*Catatan:* ${note}\n\n`;
+    message += `*Rincian Pesanan:*\n`;
+
+    cart.forEach(item => {
+        message += `- ${item.name} (${item.quantity}x) = ${formatRupiah(item.price * item.quantity)}\n`;
+        if (item.details) {
+            message += `  *Detail:* ${item.details}\n`;
+        }
+    });
+
+    message += `\n*Total Bayar:* ${formatRupiah(getCartTotal())}`;
+
+    const phoneNumber = "6285876648286";
+    const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    
+    window.open(waUrl, "_blank");
+}
+
+function toggleCart() {
+    document.getElementById("cart-section").scrollIntoView({ behavior: 'smooth' });
+}
+
+renderMenu();
+updateCartUI();
+updateCheckoutStatus();
+
+setInterval(() => {
+    updateCheckoutStatus();
+}, 5000);
+</script>
+
+
+<!-- FOOD MATE EXTREME NAV -->
+<nav class="fm-bottom" aria-label="Navigasi cepat">
+  <button class="active" onclick="fmHome()"><i class="fa-solid fa-house"></i>Beranda</button>
+  <button onclick="fmMenu()"><i class="fa-solid fa-utensils"></i>Menu</button>
+  <button onclick="toggleCart();fmToast('Keranjang dibuka 🛒')"><i class="fa-solid fa-bag-shopping"></i>Keranjang <span id="fmBottomCount"></span></button>
+</nav>
+<button class="fm-fab" onclick="window.scrollTo({top:0,behavior:'smooth'});fmToast('Kembali ke atas ✨')" aria-label="Ke atas">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+<script>
+function fmToast(msg){
+  const t=document.getElementById('fmToast'); if(!t)return;
+  t.textContent=msg; t.classList.add('show'); clearTimeout(window.fmToastTimer);
+  window.fmToastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function fmHome(){window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.fm-bottom button').forEach((b,i)=>b.classList.toggle('active',i===0));}
+function fmMenu(){document.getElementById('menu-list')?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.fm-bottom button').forEach((b,i)=>b.classList.toggle('active',i===1));}
+const oldUpdateCartUI=window.updateCartUI;
+if(typeof oldUpdateCartUI==='function'){
+  window.updateCartUI=function(){
+    oldUpdateCartUI.apply(this,arguments);
+    const c=document.getElementById('cart-count'), bc=document.getElementById('fmBottomCount');
+    if(c&&bc) bc.textContent=c.textContent==='0'?'':('• '+c.textContent);
+  }
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(btn && !btn.closest('.fm-bottom')) {
+    btn.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:170});
+  }
+});
+</script>
+
+</body>
+</html>
